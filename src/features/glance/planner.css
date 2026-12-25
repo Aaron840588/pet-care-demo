@@ -1,0 +1,179 @@
+.planner { min-width:0; overflow-wrap:anywhere; }
+.planner .pc-row h2 { text-align:center }
+.planner .pc-week { margin:8px 0; gap:3px }
+.planner .pc-week button { grid-template-columns:82px minmax(28px,1fr) minmax(40px,auto) auto; padding:5px 8px; gap:6px; min-height:44px }
+.planner .pc-week small { min-width:57px; color:#276441 }
+.planner [data-tone=full] small,.planner [data-tone=check] small { color:#815000 }
+.planner [data-tone=over] small { color:#9c301c }
+.planner [data-tone=full] i:first-child { background:#cc890e }
+.planner [data-tone=over] i:first-child { background:#bd4837 }
+.planner [data-tone=check] i:first-child { background:#838774 }
+.planner .pc-bar i+i { background:repeating-linear-gradient(120deg,#eba838 0 4px,#fff1b7 4px 7px) }
+.plan-hold { grid-column:1/-1; font-size:12px; color:#845508 }
+.plan-actions,.prep-check { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:6px 0 }
+.plan-actions button,.plan-actions a,.plan-actions summary,.planner .plan-reset,.planner .plan-toggle {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 10px;
+  color:#334b24; background:#eff4e5; border:none; border-radius:12px;
+  text-decoration:none; font:700 13px var(--font-body); cursor:pointer;
+}
+.plan-actions button[aria-pressed=true],.plan-grid button[aria-pressed=true] { background:#eaf6ac; box-shadow:inset 0 0 0 1px #859648 }
+.plan-actions summary::after { content:' +'; margin-left:5px }
+.plan-actions details[open] summary::after { content:' −' }
+.plan-actions details[open] { width:100% }
+.planner textarea { width:100%; font:16px var(--font-body) }
+.plan-date { position:sticky; top:0; z-index:4; background:#fff; min-height:48px; box-shadow:0 1px 0 #e9ebdc; margin:4px 0 8px }
+.plan-detail { outline:0 }
+.plan-detail .pc-prep { scroll-margin-top:64px; padding:10px 0 0; margin:8px 0 0 }
+.plan-detail .pc-prep:focus { outline:2px solid #73933b; outline-offset:3px; border-radius:8px }
+.plan-detail .pc-prep summary,.prep-check,.planner>details>summary { cursor:pointer; min-height:44px; padding:12px 0; color:#40532b; font:700 14px var(--font-body) }
+.prep-check { margin:0; padding:8px 10px; background:#f6f8ed; border-radius:10px }
+.prep-check input { width:21px; height:21px; accent-color:#44672d }
+.plan-scroll { max-width:100%; overflow:auto; max-height:54dvh; scroll-padding-left:105px; overscroll-behavior-x:contain }
+.plan-grid { width:100%; border-spacing:2px; table-layout:auto; font:700 13px var(--font-body); text-align:center; color:#283921 }
+.plan-grid th,.plan-grid td { padding:0; background:#f7f8f4; border-radius:8px; text-align:center }
+.plan-grid th:first-child { position:sticky; left:0; z-index:1; min-width:98px; max-width:125px; background:#f0f3e6; text-align:left; padding:6px; box-shadow:2px 0 white }
+.plan-grid thead th { position:sticky; top:0; z-index:2; background:white }
+.plan-grid thead th:first-child { z-index:3 }
+.plan-grid tfoot td { height:36px }
+.plan-grid button { width:100%; min-width:44px; min-height:45px; padding:4px; border:0; border-radius:8px; font:inherit; color:inherit; background:#eef2fc; cursor:pointer }
+.plan-grid button.held { background:#fff0c9; color:#76460a }
+.plan-grid button.checked { background:#d7f3db; color:#20572d }
+.plan-grid button small { display:block; min-width:70px; font-size:12px; margin-top:3px }
+.close-progress { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0; font-weight:700 }
+.close-progress progress { display:block; width:100%; height:12px; accent-color:#467637; margin-top:4px }
+.close-progress label { min-width:0 }
+.day-review .paws-done { color:#226431; display:flex; align-items:center; gap:8px; padding:12px; background:#eafaec; border-radius:12px }
+@media (max-width:480px) { .planner.pc-panel { padding:12px } }
+@media (prefers-reduced-motion:no-preference) { html:not([data-motion=off]) .plan-detail .pc-prep:focus { animation:plan-arrive .16s ease-out } }
+@keyframes plan-arrive { from {transform:translateY(3px)} }
+
+.planner .plan-grid { min-width:0; border-collapse:separate; border-spacing:1px }
+.plan-grid thead tr { color:#283921; background:#fff }
+.plan-grid thead th { font-size:13px; font-weight:700; text-transform:none; letter-spacing:0 }
+.plan-grid tbody tr { border:none }
+.plan-grid td { overflow-wrap:normal }
+.planner .plan-toggle { background:#f4f6ed }
+@media(max-width:600px) {
+  .plan-scroll:has(.compact) { scroll-padding-left:0 }
+  .plan-grid.compact,.plan-grid.compact :is(thead,tbody,tfoot) { display:block }
+  .plan-grid.compact tr { display:grid; grid-template-columns:repeat(7,minmax(44px,1fr)); gap:1px }
+  .plan-grid.compact thead { position:sticky; top:0; z-index:3; background:white; padding-bottom:2px }
+  .plan-grid.compact thead th:first-child { display:none }
+  .plan-grid.compact th:first-child { grid-column:1/-1; max-width:none; background:white; padding:7px 2px 4px; font-size:14px }
+  .plan-grid.compact td { display:grid; place-items:center }
+  .plan-grid.compact tfoot td { background:#eff3e7 }
+  .plan-grid.compact button { padding:3px 1px }
+}
+
+/* Keep the brand display face on the greeting. Planner controls
+   use the bundled Inter family so measurements remain stable offline. */
+.pc-tabs,.planner,.day-review,.visit-list {
+  --plan-ink:#243426;
+  --plan-muted:#50614e;
+  --plan-soft:#eff4e5;
+  --plan-line:#dce5d2;
+  font:400 14px/1.45 var(--font-body);
+  font-variant-numeric:tabular-nums;
+  color:var(--plan-ink);
+}
+.main .pc-tabs { overflow-x:auto; background:#e7ebdf; border-radius:15px; margin-bottom:10px }
+.main .pc-tabs button { flex:1 0 auto; white-space:nowrap; font:700 13px/1.25 var(--font-body); min-height:44px; border-radius:11px; color:var(--plan-muted) }
+.main .pc-tabs button[aria-pressed=true] { color:#203c22; box-shadow:0 1px 4px #17301220 }
+.main .planner,.main .day-review,.visit-list .visit-item { border:1px solid var(--plan-line); border-radius:18px; box-shadow:0 3px 12px #22361508 }
+.main .planner h2,.main .day-review h2,.main .visit-summary h2 {
+  font:700 18px/1.3 var(--font-body); letter-spacing:-.45px; color:var(--plan-ink);
+}
+.main .planner h3,.main .visit-title h3 { font:700 17px/1.3 var(--font-body); letter-spacing:-.25px }
+.main .planner p,.main .visit-item p { line-height:1.45; font-size:14px }
+.main .planner :is(button,summary,a),.main .day-review :is(button,summary),.main .visit-item :is(button,summary,a) {
+  font-family:var(--font-body); min-height:44px; touch-action:manipulation;
+}
+.main .planner :is(.pc-row button,.plan-actions button,.plan-actions summary,.plan-actions a,.plan-reset),
+.main .day-review .review-link,.main .visit-list .day-queue .next-stop {
+  background:var(--plan-soft); color:#314c28; border-radius:12px; font-weight:700;
+}
+.main .planner .plan-actions button[aria-pressed=true] { background:#eaf6ac }
+.planner .plan-actions > * { flex:1 1 auto; text-align:center }
+.planner .plan-actions details:not([open]) summary { width:100% }
+.plan-stats { display:grid; grid-template-columns:1.35fr 1fr 1fr; margin:12px 0 6px; padding:11px 0; border-radius:14px; background:#f4f7ed }
+.plan-stats div { text-align:center; font-size:12px; font-weight:600; color:var(--plan-muted) }
+.plan-stats div+div { border-left:1px solid #d7e1cf }
+.plan-stats b { display:block; font-size:21px; line-height:1.25; letter-spacing:-.6px; color:var(--plan-ink) }
+.main .planner .plan-totals { font-size:13px; text-align:center; color:var(--plan-muted) }
+.main .planner .pc-key { background:#f0f2fb; color:#364872 }
+.planner .plan-detail small { color:var(--plan-muted); font-size:13px }
+.day-review .close-progress { padding:12px; background:#f4f7ed; border-radius:14px }
+.close-progress progress { appearance:none; border:0; border-radius:10px; background:#dee7d7; height:8px; overflow:hidden; margin-top:8px }
+.close-progress progress::-webkit-progress-bar { background:#dee7d7 }
+.close-progress progress::-webkit-progress-value { background:#428554; border-radius:8px }
+@media(max-width:480px) {
+  .main .day-review,.main .planner { padding:12px }
+  .main .pc-tabs button { padding:5px 4px }
+  .main .planner .plan-date h2 { font-size:16px }
+}
+
+/* Phone controls share the dashboard's type scale and touch targets. */
+.daily-filter { display:grid; grid-template-columns: .7fr 1.2fr 1.2fr; gap:3px; margin:10px 0; padding:3px; background:#f1f4e9; border-radius:14px }
+.daily-filter button {
+  min-height:46px; padding:6px; background:transparent; border:0; border-radius:11px;
+  font:700 13px var(--font-body); color:#27371a; overflow-wrap:anywhere; cursor:pointer
+}
+.daily-filter button[aria-pressed=true] { background:#e3f1ac }
+.plan-jump { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:8px 0; font-weight:600; flex-wrap:wrap }
+.plan-jump input { font:16px var(--font-body); min-height:46px; padding:6px; max-width:100%; min-width:0; color:inherit; background:white; border:1px solid #c5cfb3; border-radius:12px }
+.plan-grid [data-today=true] { background:#ecf6c7; box-shadow:inset 0 -3px #67902e }
+.plan-grid [data-today=true] button { border-bottom:3px solid #67902e }
+.plan-grid .plan-name { background:transparent; text-align:left; color:#324b21; overflow-wrap:anywhere }
+.plan-grid .client-week { display:grid; gap:4px; padding-bottom:6px }
+.plan-grid .client-week button { white-space:normal; overflow-wrap:anywhere; text-align:left; padding:8px }
+.plan-grid .client-week small { display:block; margin-top:4px; font-weight:500 }
+.planner [hidden] { display:none!important }
+.day-review .review-link.continue-day { background:#e3f1ac; overflow-wrap:anywhere }
+.pc-sheet textarea { font-size:16px; scroll-margin-block:12px }
+.pc-sheet .pc-tools.message-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:6px }
+.pc-sheet .message-options button { min-height:44px; min-width:0; white-space:normal; overflow-wrap:anywhere }
+.pc-sheet { max-height:90dvh; overscroll-behavior:contain }
+
+.day-queue .next-stop { flex-wrap:wrap }
+.day-queue .next-stop small { flex-basis:100%; color:#80510a; font-size:13px }
+.client-week-panel { margin:8px 0; padding:10px 12px; background:#f6f8ed; border:1px solid var(--plan-line); border-radius:14px }
+.client-week-panel .pc-row .btn { width:auto }
+.client-week-panel .client-week { display:grid; gap:6px; margin-top:8px }
+.client-week-panel .client-week button {
+  display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%;
+  min-height:46px; padding:8px 10px; border:0; border-radius:10px; background:#fff;
+  color:var(--plan-ink); font:600 13px/1.35 var(--font-body); text-align:left;
+  white-space:normal; overflow-wrap:anywhere; cursor:pointer;
+}
+.client-week-panel .client-week small { display:block; color:var(--plan-muted); font-weight:500 }
+@media(max-width:400px) {
+  .plan-grid.compact tr { grid-template-columns:repeat(7,minmax(0,1fr)); gap:1px }
+  .plan-grid.compact th,.plan-grid.compact td { min-width:0; padding:0 }
+  .plan-grid.compact thead th { font-size:12px }
+  .main .plan-grid.compact button { min-width:0!important; padding:3px 0; font-size:12px }
+}
+
+/* One line per client. Details open on tap. */
+.main .plan-detail .pc-prep { display:grid; grid-template-columns:minmax(0,1fr); padding:0; margin:0 }
+.main .plan-detail .pc-prep.has-check { grid-template-columns:48px minmax(0,1fr) }
+.has-check .prep-client,.prep-problem { grid-column:2 }
+.has-check .prep-check { grid-column:1; justify-content:center; align-self:start; min-height:60px; padding:0; margin:0; background:none; cursor:pointer }
+.has-check .prep-check input { width:26px; height:26px }
+.has-check .prep-problem { margin:0 0 10px }
+.plan-detail .prep-client summary { display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:center; gap:2px 10px; min-height:60px; padding:10px 0; list-style:none; font-weight:400 }
+.prep-client summary::-webkit-details-marker { display:none }
+.prep-client summary strong { display:flex; align-items:center; gap:4px }
+.prep-client[open] summary svg { transform:rotate(180deg) }
+.prep-client summary small { grid-column:1/-1 }
+.prep-client summary small:empty { display:none }
+.main .plan-detail .prep-client .prep-attention { color:#815000; font-weight:600 }
+.prep-client[open] { padding-bottom:12px }
+.prep-more { margin-top:8px; border-top:1px solid #e4e6dc }
+.prep-more>summary { cursor:pointer; min-height:46px; padding:12px 0; color:#28573b; font:700 14px var(--font-body) }
+.prep-more small { display:block }
+.prep-client .prep-note { grid-column:1/-1; font-size:13px; line-height:1.4; color:#333; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; }
+.prep-client[open] .prep-note { display:none; }
+
+@media (max-width:768px) {
+  .plan-scroll { max-height:none; }
+}

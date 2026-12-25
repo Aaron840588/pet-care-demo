@@ -1,0 +1,55 @@
+.pc-tabs,.pc-row,.pc-tools,.pc-buttons,.pc-key,.pc-med { display:flex; align-items:center; gap:8px; }
+.pc-tabs { padding:4px; gap:3px; border-radius:15px; background:#e7e9dd; margin-bottom:14px; }
+.pc-tabs button,.pc-row button,.pc-tools button,.pc-note-link,.pc-week button {
+  font:700 14px var(--font-body); color:#24281f; border:0; border-radius:12px; background:#f3f5ef;
+  min-height:46px; padding:8px 12px; cursor:pointer; touch-action:manipulation;
+}
+.pc-tabs button { flex:1; background:transparent; padding:6px 4px; }
+.pc-tabs button[aria-pressed=true] { background:#fff; box-shadow:0 2px 5px #24320915; }
+.pc-tools { margin-top:8px; }
+.pc-tools button,.pc-buttons button { flex:1; min-height:46px; }
+.pc-tools:not(.message-options) button:last-child { background:#e6f4dc; color:#27572b; }
+.pc-note-link { background:#edf0ff; color:#42447c; }
+.pc-pay { display:grid; gap:6px; }
+.pc-pay .btn { min-height:44px; justify-content:center; }
+.pc-panel { margin-bottom:18px; background:#fff; border-radius:18px; padding:18px; box-shadow:var(--shadow); }
+.pc-panel h2,.pc-sheet h2 { font:700 20px var(--font-display); overflow-wrap:anywhere; }
+.pc-panel p,.pc-sheet p { color:#555c53; margin:6px 0 10px; line-height:1.5; font-size:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.pc-panel p:empty,.pc-sheet p:empty { display:none; }
+.pc-row { justify-content:space-between; }
+.pc-row button { width:46px; flex-shrink:0; display:grid; place-items:center; }
+.pc-week { display:grid; gap:4px; margin:15px 0 10px; }
+.pc-week button { display:grid; grid-template-columns:96px 1fr 36px 50px; align-items:center; gap:6px; text-align:left; background:#f7f8f4; padding:7px 10px; font-size:13px; }
+.pc-week button[aria-pressed=true] { background:#f2f9d1; box-shadow:inset 0 0 0 2px #82963b; }
+.pc-week small { text-align:right; font-size:12px; }
+.pc-week b { text-align:center; }
+.pc-glance .pc-week button { grid-template-columns:minmax(82px,auto) minmax(36px,1fr) 28px max-content; }
+.pc-full { color:#a33c2b; }
+.pc-bar { height:9px; display:flex; background:#dfe3d9; border-radius:12px; overflow:hidden; }
+.pc-bar i { flex-shrink:0; background:#428554; }
+.pc-bar i+i { background:#eda834; }
+.pc-panel .pc-legend { font-size:12px; margin-bottom:18px; display:flex; gap:16px; }
+.pc-legend span::before { content:''; display:inline-block; width:9px; height:9px; border-radius:50%; background:#428554; margin-right:5px; }
+.pc-legend span+span::before { background:#eda834; }
+.pc-prep { padding:16px 0 2px; border-top:1px solid #e4e6dc; margin-top:14px; overflow-wrap:anywhere; }
+.pc-prep h3 { font-size:17px; }
+.pc-prep strong { white-space:nowrap; color:#34603a; font-size:13px; }
+.pc-prep svg { flex-shrink:0; }
+.pc-panel .pc-med,.pc-panel .pc-warn,.pc-panel .pc-key { background:#fff1d0; color:#724704; padding:8px 10px; border-radius:10px; font-weight:600; }
+.pc-panel .pc-key { background:#eef1ff; color:#3a417a; }
+.pc-sheet { width:min(92vw,460px); max-height:88dvh; overscroll-behavior:contain; padding:20px; margin:auto; border:0; border-radius:22px; font:14px var(--font-body); color:#252820; box-shadow:0 18px 55px #10170b33; }
+.pc-sheet::backdrop { background:#15191180; }
+.pc-sheet .pc-row { margin-bottom:12px; }
+.pc-sheet label { display:block; margin-top:12px; font-weight:700; }
+.pc-sheet textarea,.pc-sheet input,.pc-sheet select { display:block; width:100%; min-width:0; border-radius:12px; padding:10px; margin-top:6px; font:16px/1.45 var(--font-body); color:inherit; background:white; border:1px solid #c9cec1; }
+.pc-sheet .pc-buttons { margin-top:16px; }
+.pc-sheet [role=alert] { color:#9a3021; }
+.pc-sheet button:disabled { opacity:.55; }
+@media(max-width:768px) {
+  .main .schedule-card-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .main .schedule-card-actions .btn { min-height:46px; justify-content:center; }
+  .pc-sheet { width:100%; margin:auto 0 0; max-width:100vw; border-radius:22px 22px 0 0; padding-bottom:calc(18px + env(safe-area-inset-bottom)); }
+  .pc-panel { padding:14px; }
+  .pc-pay .btn { padding:6px 8px; }
+  .pc-tabs button,.pc-tools button { font-size:13px; }
+}

@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The public sandbox uses memory only and needs no database access.
+    // These rules belong to the isolated demo, never a private production project.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

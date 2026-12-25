@@ -1,0 +1,248 @@
+.phase-week, .phase-capacity { overflow-wrap:anywhere; font: 14px/1.5 var(--font-body); }
+.phase-week { margin-bottom:14px; }
+.phase-week summary, .phase-capacity summary { padding:12px 0; min-height:46px; cursor:pointer; font-weight:700; }
+.phase-week p, .phase-week h3 { margin:12px 0 4px; }
+.phase-week small, .phase-capacity p { font-size:13px; line-height:1.45; }
+.phase-amounts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+.phase-amounts span { background:#f0f6df; border-radius:12px; padding:10px; }
+.phase-amounts b { display:block; font-size:17px; }
+.phase-week .review-link, .visit-summary .phase-next { width:100%; min-height:46px; margin:6px 0; text-align:left; padding:10px 12px; border-radius:12px; border:0; background:#edf1fe; color:#273159; font:600 14px/1.4 var(--font-body); overflow-wrap:anywhere; }
+.visit-summary .phase-next span { display:block; font-weight:500; }
+.phase-paid { display:block; width:100%; accent-color:#36784e; height:10px; margin:6px 0; }
+.day-queue button.next-stop { display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; }
+.day-queue button.next-stop b, .day-queue button.next-stop span { flex:none; width:100%; }
+.day-queue button.next-stop small { font-size:12px; line-height:1.4; }
+.day-queue .visit-actions button { width:auto; flex:1 0 60px; display:inline-flex; align-items:center; justify-content:center; gap:4px; padding:0 10px; margin-bottom:0; text-align:center; font:700 12px var(--font-body); color:#121413; }
+.day-queue .visit-actions a { padding:0 10px; text-align:center; }
+.day-queue .visit-actions :is(a,button) { background:#fff; border:1px solid #deded8; }
+@media screen and (max-width:365px) {
+  .day-queue .visit-actions button, .day-queue .visit-actions a { flex-direction:column; }
+}
+@media(max-width:768px) {
+  .pc-sheet .phase-save { position:sticky; bottom:calc(-18px - env(safe-area-inset-bottom)); background:white; margin:8px 0 calc(-18px - env(safe-area-inset-bottom)); padding:10px 0 calc(10px + env(safe-area-inset-bottom)); border-top:1px solid #dcded5; z-index:2; }
+  .pc-sheet:has(.phase-save) { scroll-padding-bottom:120px; }
+  .pc-sheet .phase-save button { white-space:normal; min-height:46px; }
+}
+.visit-celebration-canvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1199; }
+/* All visits done: a frosted glass notification, like the ones on an iPhone */
+.glass-note { position:fixed; z-index:1200; top:calc(12px + env(safe-area-inset-top,0px)); left:12px; right:12px; max-width:420px; margin:0 auto; padding:14px; border-radius:26px; color:#17210f;
+  background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(238,246,222,.72) 42%,rgba(228,240,222,.74) 70%,rgba(255,255,255,.84)); -webkit-backdrop-filter:blur(9px) saturate(210%); backdrop-filter:blur(9px) saturate(210%);
+  border:1px solid rgba(255,255,255,.75); box-shadow:0 16px 40px rgba(24,40,20,.3),0 0 0 1px rgba(40,70,40,.1),inset 1px 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.5),inset 0 0 14px rgba(255,255,255,.35); }
+.glass-note-main { display:flex; gap:12px; align-items:center; width:100%; padding:0; border:0; background:none; color:inherit; text-align:left; font:500 14px/1.4 var(--font-body); cursor:pointer; }
+.glass-note-icon { flex:none; width:46px; height:46px; border-radius:13px; display:grid; place-items:center; background:var(--lime); color:#1f3d1a; }
+.glass-note-text { flex:1; min-width:0; display:grid; gap:1px; }
+.glass-note-top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.glass-note-top strong { font-size:16px; }
+.glass-note-top small { font-size:12px; color:#3f4a37; }
+.glass-note-action { width:100%; min-height:44px; margin-top:12px; border-radius:16px; border:1px solid rgba(255,255,255,.8); background:rgba(255,255,255,.45); box-shadow:inset 0 1px 1px rgba(255,255,255,.9); color:#17210f; font:700 14px var(--font-body); cursor:pointer; }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { .glass-note { background:rgba(255,255,255,.95); } }
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=off]) .glass-note { animation:glass-drop .42s cubic-bezier(.2,.9,.3,1.12); }
+}
+@keyframes glass-drop { from { transform:translateY(-130%); } }
+
+/* Small messages: the same light glass, with a colored dot for the kind. Errors stay solid red. */
+.app-toast-item { display:flex; align-items:center; gap:10px; width:100%; padding:12px 16px; border-radius:18px; color:#17210f; font:600 14px/1.4 var(--font-body); text-align:left; overflow-wrap:anywhere;
+  background:rgba(255,255,255,.8); -webkit-backdrop-filter:blur(12px) saturate(180%); backdrop-filter:blur(12px) saturate(180%); border:1px solid rgba(255,255,255,.8); box-shadow:0 10px 28px rgba(24,40,20,.24),0 0 0 1px rgba(40,70,40,.1),inset 0 1px 1px rgba(255,255,255,.95); }
+.app-toast-item::before { content:''; flex:none; width:10px; height:10px; border-radius:50%; background:#36784e; }
+.app-toast-item.info::before { background:#2980b9; }
+.app-toast-item.warning { background:rgba(255,241,216,.88); }
+.app-toast-item.warning::before { background:#e08c30; }
+.app-toast-item.error { background:#c0392b; border-color:#c0392b; color:#fff; }
+.app-toast-item.error::before { background:#fff; }
+@media (max-width:768px) {
+  .bottom-nav .bn-item:not(.active) { color:#c9cbc3; }
+  .bottom-nav { background:rgba(22,24,20,.86); -webkit-backdrop-filter:blur(14px) saturate(170%); backdrop-filter:blur(14px) saturate(170%); }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { .app-toast-item:not(.error) { background:#fff; } .bottom-nav { background:#1a1a1a; } }
+
+/* Invoice preview: always on screen, follows every edit */
+.inv-live { min-width:0; }
+@media (max-width:1280px) {
+  .inv-live { order:0; position:sticky; top:0; z-index:80; height:40vh; height:40dvh; min-height:150px; overflow-y:auto; overscroll-behavior:contain; border-radius:16px; background:#fcff63; box-shadow:0 6px 18px rgba(0,0,0,.16); }
+  .inv-live.waiting { display:none; }
+  .inv-live-size { zoom:.78; }
+  .inv-live .inv-preview-outer { width:100%; max-width:none; margin-top:0; min-height:0; border-radius:0; }
+}
+@media (max-width:768px) { .inv-live { margin:0 -4px; } }
+
+/* Calmer money screens: one fold style, one place to save, share and record payments */
+.money-fold { margin:2px 0 8px; min-width:0; }
+.money-fold>summary { min-height:46px; padding:12px 0; cursor:pointer; font:700 14px/1.5 var(--font-body); color:#28573b; overflow-wrap:anywhere; }
+.money-fold>summary small { font-weight:600; font-size:13px; color:var(--gray); }
+.inv-step { font:700 18px/1.3 var(--font-display); font-variant-numeric:lining-nums; margin:4px 0 10px; }
+.money-fold ~ .inv-step { margin-top:18px; }
+.billing-picker { margin-bottom:8px; }
+.billing-picker>.btn,.inv-wide { width:100%; min-height:48px; justify-content:center; font-size:14px; }
+.pick-row.picked { grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:12px; }
+.pick-row.picked>span { grid-column:2; grid-row:1; font-size:13px; text-decoration:underline; text-underline-offset:3px; }
+.pick-row.picked>small { grid-column:1/-1; }
+.pc-sheet .pick-clear { width:100%; justify-content:center; margin:10px 0 4px; min-height:46px; }
+.inv-form .fg { margin-bottom:12px; }
+.inv-chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; }
+.inv-chips .btn { min-height:44px; padding:8px 12px; justify-content:center; white-space:normal; }
+.inv-errands { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 12px; margin-bottom:10px; padding:10px 12px; border-radius:12px; background:#fff1cd; color:#6b4306; font:700 13px/1.4 var(--font-body); }
+.inv-errands .btn { min-width:72px; justify-content:center; }
+.inv-line { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #e4e6dc; }
+.inv-line-text { min-width:0; overflow-wrap:anywhere; }
+.inv-line-text strong { display:block; font-size:15px; }
+.inv-line-text small { display:block; font-size:13px; line-height:1.45; color:var(--gray); }
+.inv-line-text .inv-line-off { color:var(--red-text); }
+.inv-line-amount { font-size:15px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.inv-line .btn { min-width:44px; padding:0 10px; gap:5px; justify-content:center; }
+.inv-line-edit { margin:10px 0; padding:14px; border-radius:14px; background:#f8f9f3; border:1px solid #dce4d0; }
+.inv-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.inv-line-tools { display:flex; flex-wrap:wrap; gap:8px; }
+.inv-line-tools .btn { flex:1; justify-content:center; padding:8px 10px; }
+.inv-line-done { display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:800; font-size:16px; }
+.inv-line-done small { font-weight:600; font-size:13px; color:var(--red-text); }
+.inv-total { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:12px 0; padding:12px 16px; border-radius:12px; background:var(--lime-pale); font-weight:700; }
+.inv-total strong { font-size:21px; font-variant-numeric:tabular-nums; }
+.inv-money { display:flex; gap:8px; }
+.inv-money input { flex:1; min-width:0; }
+.inv-money .btn { flex-shrink:0; justify-content:center; padding:8px 12px; }
+.inv-more { display:grid; gap:10px; }
+.inv-more .btn { width:100%; min-height:48px; justify-content:center; font-size:14px; }
+.inv-mobile-action-bar { position:sticky; bottom:12px; z-index:90; display:flex; gap:8px; max-width:560px; margin:18px auto 0; padding:10px 12px; border-radius:16px; background:#fff; box-shadow:0 4px 20px rgba(0,0,0,.15); }
+.main .inv-mobile-action-bar .btn { flex:1 1 0; min-width:0; min-height:48px; padding:0 10px; justify-content:center; text-align:center; font-size:14px; font-weight:700; }
+@media (max-width:768px) {
+  .inv-mobile-action-bar { max-width:none; margin:0; }
+}
+@media print { .inv-mobile-action-bar { display:none!important; } }
+
+/* Invoice Records, payments, errands */
+.money-sheet-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-shrink:0; padding:14px 14px 12px 20px; border-bottom:1px solid #f0f0f0; }
+.money-sheet-head .modal-title { margin:0; }
+.invoice-breakdown .modal-action-footer .btn { flex:1; justify-content:center; }
+.money-sheet-head button { width:44px; height:44px; flex-shrink:0; display:grid; place-items:center; border:0; border-radius:12px; background:#f3f5ef; color:#24281f; cursor:pointer; }
+.main .invoice-record-card { margin:0 0 12px; padding:14px 16px; cursor:pointer; contain-intrinsic-size:auto 170px; }
+.record-top,.record-money { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.record-top strong { min-width:0; font-size:16px; overflow-wrap:anywhere; }
+.record-chip { display:inline-flex; align-items:center; gap:4px; flex-shrink:0; padding:3px 10px; border-radius:20px; background:#fff4e0; color:var(--orange-text); font-size:12px; font-weight:700; }
+.record-chip.paid { background:#e6f7ed; color:var(--green-text); }
+.invoice-record-card p { margin:4px 0 8px; font-size:13px; line-height:1.45; color:var(--gray); overflow-wrap:anywhere; }
+.record-money { font-size:14px; font-weight:600; }
+.record-money strong { font-size:18px; font-variant-numeric:tabular-nums; }
+.record-money small { display:block; font-size:13px; font-weight:600; color:var(--orange-text); }
+.due { color:var(--red-text); }
+.clear { color:var(--green-text); }
+.record-actions { display:flex; gap:8px; margin-top:10px; }
+.record-actions .btn { flex:1; justify-content:center; padding:8px 10px; }
+.record-actions .btn-lime { flex:2; }
+/* Ready-made messages to paste in a chat */
+.pc-sheet .sheet-copy { width:100%; min-height:46px; justify-content:center; }
+.pc-sheet .message-shown { padding:12px 14px; border-radius:14px; background:#f3f4ee; color:#24281f; }
+.main .schedule-card-actions .card-message { grid-column:1/-1; }
+
+/* The booking changed after its invoice was saved */
+.check-note { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 0 0; padding:8px 8px 8px 12px; border-radius:12px; background:#fff0d6; color:#794014; font-size:13px; font-weight:700; line-height:1.4; }
+.check-note span { min-width:0; }
+.check-note .btn { flex-shrink:0; min-height:44px; padding:8px 14px; background:#fff; }
+.pc-sheet .check-note,.check-top { margin:0 0 12px; }
+.check-side { display:grid; gap:4px; margin-bottom:10px; padding:12px 14px; border-radius:14px; background:#f3f4ee; color:var(--gray); overflow-wrap:anywhere; }
+.check-side>div { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-weight:700; }
+.check-side strong { font-size:18px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.check-side small { font-size:13px; line-height:1.45; }
+.check-side.now { background:#f2f9d1; color:#24281f; }
+.pc-sheet .check-ask { font-weight:700; color:#24281f; }
+.check-buttons { display:grid; gap:10px; margin-top:16px; }
+.check-buttons .btn { width:100%; min-height:48px; justify-content:center; font-size:14px; }
+.inv-saved { white-space:normal; }
+.send-card { max-height:56dvh; overflow-y:auto; overscroll-behavior:contain; border-radius:16px; }
+.send-card .inv-preview-outer { min-height:0; max-width:none; width:100%; }
+.pay-due { display:grid; gap:2px; margin-bottom:16px; padding:12px 16px; border-radius:14px; background:#f8f9f3; overflow-wrap:anywhere; }
+.pay-due span { font-weight:700; font-size:15px; }
+.pay-due strong.clear { color:var(--green-text); }
+.pay-due strong { font-size:26px; line-height:1.2; color:var(--red-text); font-variant-numeric:tabular-nums; }
+.pay-due small { font-size:13px; color:var(--gray); }
+.pay-quick { display:flex; flex-wrap:wrap; gap:8px; }
+.pay-quick .btn { flex:1 1 auto; justify-content:center; padding:8px 12px; }
+.pay-hint { margin:8px 0 14px; font-size:13px; color:var(--gray); }
+.errand-tabs { display:flex; gap:8px; margin-bottom:14px; }
+.errand-tabs .fchip { flex:1; padding:8px 6px; text-align:center; justify-content:center; }
+.errand-list { display:grid; gap:12px; }
+.main .errand-card { margin:0; padding:14px 16px; min-width:0; }
+.errand-top { display:flex; justify-content:space-between; gap:12px; font-size:16px; font-weight:700; }
+.errand-top strong { min-width:0; overflow-wrap:anywhere; }
+.errand-top span { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.errand-card p,.errand-empty p { margin:4px 0 0; font-size:13px; color:var(--gray); overflow-wrap:anywhere; }
+.errand-card ul { list-style:none; margin:8px 0 0; padding:0; }
+.errand-card li { display:flex; justify-content:space-between; gap:12px; padding:4px 0; font-size:14px; }
+.errand-card li>span:first-child { min-width:0; overflow-wrap:anywhere; }
+.errand-card li>span+span { white-space:nowrap; }
+.errand-card li small { display:block; font-size:13px; color:var(--gray); }
+.errand-empty { text-align:center; padding:32px 20px; }
+.main .errand-form { padding:16px; }
+.errand-form .money-sheet-head { margin:-16px -16px 14px; }
+.errand-item { margin-bottom:12px; padding:12px; border-radius:14px; background:#f8f9f3; border:1px solid #dce4d0; }
+.errand-item-row { display:grid; grid-template-columns:minmax(0,1fr) 104px; gap:10px; }
+.errand-item-row .fg { margin-bottom:8px; }
+.errand-item-note { display:flex; gap:8px; }
+.errand-item-note input { flex:1; min-width:0; }
+.errand-item-note .btn { width:48px; padding:0; justify-content:center; }
+.errand-form :is(input,select) { width:100%; min-height:48px; padding:11px 13px; border:1.5px solid #ddd; border-radius:10px; background:#fff; font:16px var(--font-body); color:inherit; }
+.errand-wide { width:100%; min-height:48px; justify-content:center; }
+
+/* Earnings: what is still owed, then one month, then everything else folded */
+.main .earn-due { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; padding:14px 18px; font-size:14px; font-weight:600; }
+.earn-due strong { font-size:21px; color:var(--red-text); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.earn-due.none strong { color:var(--green-text); }
+.earn-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 20px; align-items:start; }
+.earn-more { display:grid; gap:12px; min-width:0; }
+.main .earn-grid .card { margin:0; min-width:0; }
+.main .earn-month { padding:18px; }
+.earn-main { display:grid; gap:2px; padding:4px 0 12px; }
+.earn-main span { font-size:14px; font-weight:600; }
+.earn-main strong { font-size:32px; line-height:1.15; color:var(--green-text); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.earn-main small { font-size:13px; color:var(--orange-text); font-weight:600; }
+.earn-row { display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid #eef0e6; font-size:14px; }
+.earn-row span { color:#55584f; font-weight:600; }
+.earn-row b { font-variant-numeric:tabular-nums; }
+.main details.money-card { padding:4px 18px; }
+.main details.money-card[open] { padding-bottom:16px; }
+details.money-card>summary { min-height:50px; padding:14px 0; cursor:pointer; font:700 15px/1.45 var(--font-body); overflow-wrap:anywhere; }
+.money-card>summary em { display:block; font-style:normal; font-weight:600; font-size:13px; color:var(--orange-text); }
+.money-card>p { margin:0 0 8px; font-size:13px; font-weight:700; }
+@media (max-width:990px) { .earn-grid { grid-template-columns:minmax(0,1fr); } }
+.inv-saved { margin-top:12px; }
+
+/* Visit report: photo and message first, the choices folded with their answers in the title */
+.report-grid summary small { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; margin:2px 0 0 18px; font-size:13px; font-weight:500; line-height:1.45; color:var(--gray); overflow-wrap:anywhere; }
+.report-grid .review-group:first-child { border-top:0; }
+.report-grid .review-group:first-child summary { padding-top:2px; }
+.report-grid .report-label { display:block; margin-bottom:6px; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#555; }
+.report-grid .report-photos { display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; margin:0; padding:8px 14px; border:1px solid #ddd; border-radius:12px; background:#fff; color:#24281f; font-size:14px; font-weight:700; text-transform:none; letter-spacing:0; }
+.report-grid .report-photos.first { background:var(--lime); border-color:var(--lime); }
+.report-grid .review-group { padding-bottom:4px; }
+
+/* Finish a booking: one row per step */
+.finish-step { display:flex; align-items:center; gap:10px; min-height:60px; padding:8px 0; border-top:1px solid #e4e6dc; }
+.finish-step>div { flex:1; min-width:0; overflow-wrap:anywhere; }
+.finish-step small { display:block; font-size:13px; line-height:1.4; color:#794014; }
+.finish-step.done small { color:var(--gray); }
+.finish-step .btn { flex-shrink:0; min-height:44px; }
+.finish-skip { min-height:44px; margin:-4px 0 -8px; padding:0; border:0; background:none; font:600 13px/1.4 var(--font-body); color:var(--gray); text-decoration:underline; cursor:pointer; }
+.finish-tick { flex-shrink:0; display:grid; place-items:center; width:24px; height:24px; border:2px solid #c9cec1; border-radius:50%; color:#fff; }
+.finish-step.done .finish-tick { border-color:#428554; background:#428554; }
+.not-invoiced { margin:14px 0 4px; }
+.not-invoiced h3 { margin:0 0 4px; font:700 15px/1.4 var(--font-body); }
+.not-invoiced .review-row { border-top:1px solid #e4e6dc; }
+.not-invoiced .review-row span { flex:1 1 100%; font-size:14px; font-weight:600; }
+.not-invoiced .review-row .btn { flex:1; justify-content:center; }
+.not-invoiced small.maybe-billed { color:#794014; }
+.not-invoiced small { display:block; font-size:13px; font-weight:500; color:var(--gray); }
+
+/* Reminders with a date: under the text, before Add on a phone */
+.reminder-form { flex-wrap:wrap; }
+.reminder-date,.reminder-add-date { flex:1 1 100%; }
+@media (max-width:768px) { .reminder-form .btn-lime { order:1; } }
+.reminder-add-date { display:inline-flex; align-items:center; gap:6px; min-height:44px; margin:-4px 0; padding:0 4px; border:0; background:none; font:600 13px/1.4 var(--font-body); color:#334627; cursor:pointer; }
+.reminder-date { display:flex; align-items:flex-end; gap:8px; }
+.reminder-date label { flex:1; min-width:0; font:600 13px/1.4 var(--font-body); }
+.reminder-date input { display:block; width:100%; min-height:44px; margin-top:4px; padding:0 12px; border:1.5px solid #ddd; border-radius:10px; background:#fafafa; font:500 16px/1.4 var(--font-body); }
+.reminder-form .reminder-date .btn { flex-shrink:0; width:auto; min-height:44px; }
+.reminder-when { display:block; font-size:12px; font-weight:600; color:#794014; }
+.due-reminders { margin:0 0 16px; }
+.due-reminders h2 { margin:0 0 4px; font:700 16px/1.4 var(--font-body); }
+.due-reminders .review-row span { font-size:15px; font-weight:600; }
+.due-reminders .review-row .btn { min-height:44px; }

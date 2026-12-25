@@ -1,0 +1,36 @@
+.client-page,.billing-picker,.billing-search,.pet-summary { display:grid; gap:10px; min-width:0; overflow-wrap:anywhere; }
+.client-page { gap:16px; }
+.client-page .card { padding:18px; min-width:0; }
+.client-page h2 { font:700 19px var(--font-display); }
+.client-page p,.local-note,.draft-hub p { margin:6px 0; line-height:1.5; white-space:pre-line; }
+.pet-summary,.bill-row { padding:12px 0; border-top:1px solid #e5e7db; }
+.client-open,.touch-filters button,.pick-row {
+  cursor:pointer; touch-action:manipulation; min-height:46px; padding:10px 14px; border:1px solid #dce4d0;
+  color:#284728; background:#f4f8ed; border-radius:14px; font:700 14px var(--font-body);
+}
+.pick-row { display:grid; gap:5px; text-align:left; width:100%; white-space:normal; overflow-wrap:anywhere; }
+.pick-row small,.local-note { font:500 13px/1.45 var(--font-body); color:#536052; }
+.pick-row.linked { background:#fff6da; border-color:#e9d59d; }
+.pick-row:active,.client-open:active { background:#284728; color:white; }
+.touch-filters button[aria-pressed=true] { background:var(--lime); border-color:var(--lime); color:var(--black); }
+.touch-filters { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.touch-filters button { flex:1; padding:8px; }
+.draft-hub { margin:12px 0; }
+.pc-sheet .pick-row { margin:8px 0; }
+.billing-search input { width:100%; min-width:0; }
+/* iPhones give date boxes their own width, wider than the sheet */
+.billing-search label { min-width:0; }
+.pc-sheet input[type=date] { -webkit-appearance:none; appearance:none; min-width:0; max-width:100%; box-sizing:border-box; }
+.pc-sheet,.pet-editor { overscroll-behavior:contain; }
+.client-page button,.pet-editor button,.review-row label,.billing-picker button { min-height:44px; }
+.review-row label { display:flex; align-items:center; gap:8px; overflow-wrap:anywhere; }
+@media(max-width:600px) {
+  .pet-editor input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="hidden"]):not([type="file"]),.pet-editor select,.pet-editor textarea,.billing-search input { font-size:16px!important; min-height:44px; }
+  .pet-editor > div { max-height:94dvh!important; padding-bottom:calc(18px + env(safe-area-inset-bottom))!important; }
+  .pc-sheet { max-height:90dvh; }
+  .client-page .review-row { flex-wrap:wrap; }
+}
+
+.client-open { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; width:100%; text-align:left; overflow-wrap:anywhere; }
+.draft-entry[data-selected=true] { background:#f0f7dc; border-radius:12px; padding:8px; }
+.draft-entry[data-selected=true] button { min-height:44px; white-space:normal; }

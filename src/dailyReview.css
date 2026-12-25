@@ -1,0 +1,161 @@
+.client-search {display:grid; gap:6px; margin:0 0 16px; font-weight:700; font-size:14px}
+.client-search input {width:100%; min-height:46px; font:inherit; font-size:16px; font-weight:400; padding:10px 14px; border-radius:14px; border:1px solid #c9d0b8; background:#fff}
+.client-more {width:100%; margin:12px 0; justify-content:center}
+.client-card,.client-stats,.day-review,.review-row>* {min-width:0; overflow-wrap:anywhere}
+.client-stats {margin:0 0 12px; padding:10px 12px; border-radius:12px; background:#f5f6ef; font-size:13px}
+.client-amounts {display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between}
+.client-amounts span {display:grid; gap:3px; color:#586047; font-size:12px}
+.client-amounts b {font-size:15px; color:#263719}
+.client-history summary,.review-group summary {padding:14px 0; cursor:pointer; font-weight:700; min-height:46px}
+.review-group,.review-link,.client-history {border-top:1px solid #e1e6d8}
+.client-history {margin-top:8px}
+.day-review {font-size:14px; line-height:1.4}
+.day-review h2 {margin:0 0 12px}
+.day-review small,.client-stats small {display:block; font-size:13px; margin:0 0 10px; color:#595f4c}
+.review-row,.attention-row {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between}
+.review-row {padding:6px 0}
+.review-row>span,.review-row label {flex:1 1 110px}
+.review-row label {display:flex; min-height:44px; gap:10px; align-items:center}
+.review-row input[type=checkbox] {width:21px; height:21px; flex-shrink:0; accent-color:#48601f}
+.review-link,.attention-row button,.area-switch {cursor:pointer; min-height:44px; color:#364913; font:inherit; font-weight:700; border:0; border-radius:12px; padding:10px 12px; background:#eef4db}
+.review-link {display:block; box-sizing:border-box; width:100%; text-align:left; margin:6px 0}
+.day-warning,.attention-row button,.visit-flags .care-flag {color:#794014; background:#fff0d6; padding:10px 12px; font-weight:700; font-size:13px; border-radius:12px}
+.day-warning,.attention-row {margin:0 0 12px}
+.attention-row {justify-content:flex-start}
+.area-label {color:#405520; font-size:14px; margin:0 0 8px; overflow-wrap:anywhere}
+.area-switch {font-size:13px; margin-top:8px}
+.visit-summary .route-tools {display:flex; flex-wrap:wrap; justify-content:flex-start; gap:8px; margin-top:8px}
+.route-tools .area-switch {margin-top:0; display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+.visit-summary .route-hint {display:block; margin-top:8px; color:#595f4c}
+.area-head {display:flex; align-items:center; gap:6px; margin:0 0 8px}
+.area-head .area-label {flex:1; margin:0}
+.area-head button {cursor:pointer; display:grid; place-items:center; min-width:44px; min-height:44px; border:0; border-radius:12px; color:#364913; background:#eef4db}
+.area-head button:disabled {cursor:default; opacity:.35}
+@media(max-width:768px){
+  .cc-actions button,.client-more,.review-row button,.client-history button,.draft-entry button,.attention-row button,.visit-tentative button,.pc-tabs button,.schedule-mobile-list button {min-height:44px; min-width:44px}
+  .pc-tabs button {padding:6px 2px; font-size:13px; white-space:nowrap; flex:auto}
+  .pc-tabs {overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-padding-right:20px}
+  .pc-tabs button {min-width:max-content; padding:6px 6px}
+  .client-card .cc-actions button {flex:1 1 42%; justify-content:center}
+}
+@media(max-width:480px){
+  .pc-tabs {
+    padding-right:16px;
+    -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
+    mask-image:linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
+  }
+}
+.tentative-actions {display:flex; flex-direction:column; gap:6px; flex-shrink:0}
+.tentative-actions button {justify-content:center; min-height:36px}
+.tentative-decline {cursor:pointer; padding:6px 10px; border-radius:8px; border:1.5px solid #e3ddd0; background:#fff; color:#6b5a44; font:inherit; font-size:11px; font-weight:700}
+.tentative-decline:disabled {opacity:.6; cursor:default}
+@media(max-width:768px){ .tentative-actions button {min-height:44px} }
+
+/* Calmer Clients, Keys and Own Pets */
+.calm-more>summary {min-height:46px; padding:12px 0; cursor:pointer; font:700 14px/1.5 var(--font-body); color:#28573b; overflow-wrap:anywhere}
+.calm-more>summary small {font-size:13px; font-weight:500; color:#595f4c}
+.client-card {position:relative; padding:14px 16px; contain-intrinsic-size:auto 170px}
+.client-card .client-open {flex-wrap:nowrap; align-items:flex-start; margin:0; padding:0; border:0; border-radius:0; background:none; color:#28573b; font-size:13px}
+.client-card .client-open::after {content:''; position:absolute; inset:0; border-radius:16px}
+.client-card .client-open:active {background:none; color:#28573b}
+.client-card .client-open:active::after {background:#28573b14}
+.client-card .client-open>span:last-child {flex-shrink:0; padding-top:2px}
+.client-card .cc-name {min-width:0; font-size:17px; line-height:1.3; color:var(--black)}
+.client-card .cc-name small {display:block; font-size:13px; font-weight:400; color:var(--gray)}
+.cc-pets {display:flex; flex-wrap:wrap; gap:4px 14px; margin:6px 0 0; font-size:14px; color:#34372f}
+.cc-pets span {display:inline-flex; align-items:center; gap:5px; min-width:0}
+.cc-pets svg {flex-shrink:0}
+.client-card .cc-note {margin:8px 0 0; font-size:13px; line-height:1.5; color:#4d514a; white-space:pre-line}
+.cc-foot {display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:8px}
+.cc-foot p {display:flex; flex-wrap:wrap; gap:3px 12px; min-width:0; font-size:13px; line-height:1.4; color:#595f4c}
+.cc-foot b {color:#923b17}
+.cc-foot .btn {flex-shrink:0}
+.cc-foot .btn,.cc-more {position:relative; z-index:1}
+.cc-more {margin-top:12px}
+.client-page .client-stats.plain,.client-stats.plain {margin:0; padding:0; background:none}
+.client-stats.plain .client-history:first-child {margin:0; border:0}
+.client-stats.plain .client-amounts {padding:10px 12px; margin-bottom:12px; border-radius:12px; background:#f5f6ef}
+.client-page .client-phone {display:flex; align-items:center; gap:4px; margin-bottom:-8px}
+.client-phone button {display:grid; place-items:center; min-width:44px; border:0; background:none; color:#28573b; cursor:pointer}
+.client-contact {display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:8px; margin-top:10px}
+.client-contact .btn,.client-main {justify-content:center}
+.client-main {width:100%; margin:12px 0 4px}
+.client-page .client-due {font-size:17px; font-weight:700; color:#923b17}
+.client-notes {border-top:1px solid #e5e7db; padding-top:12px}
+.client-page .client-notes .pc-note-link {margin-top:6px}
+.client-key {border-top:1px solid #e1e6d8; padding-top:12px}
+.sheet-head {display:flex; align-items:center; justify-content:space-between; gap:10px; flex-shrink:0; margin-bottom:12px}
+.sheet-head .modal-title {margin:0}
+.sheet-head button {display:grid; place-items:center; flex-shrink:0; width:44px; height:44px; margin-right:-10px; border:0; background:none; color:var(--gray); cursor:pointer}
+:is(.calm-sheet,.pet-form,.own-form) .form-row {row-gap:0}
+.calm-sheet .modal-content-scroller {flex:1; overflow-y:auto; padding:4px 0 16px}
+.calm-sheet .modal-action-footer {flex-shrink:0; margin-top:0; padding:14px 0 0}
+.pet-color .swatch-btn {width:44px; height:44px; box-shadow:0 1px 4px #00000026}
+.pet-form {overflow-y:auto; flex:1; min-height:0; padding:16px 20px}
+.pet-form .fg :is(input,select,textarea) {margin-top:5px; font-weight:400; letter-spacing:0; text-transform:none}
+.pet-form h3 {margin-bottom:8px; font-size:15px}
+.pet-meds {margin:4px 0 16px; padding:14px; border:1px solid #e4e6dc; border-radius:14px; background:#fafaf8}
+.pet-med {margin-bottom:12px; border-bottom:1px solid #e4e6dc}
+.pet-med .review-row {padding:0 0 6px}
+.pet-med-actions {display:flex; flex-wrap:wrap; gap:8px}
+.pet-med-actions .btn {flex:1; justify-content:center; white-space:nowrap}
+.pet-form-actions {display:flex; flex-shrink:0; gap:8px; padding:14px 20px 0; border-top:1px solid #f0f0f0}
+.pet-form-actions .btn {flex:1; justify-content:center}
+.pet-form-actions .btn-lime {flex:2}
+.key-group {margin-bottom:18px}
+.key-group h2 {margin-bottom:10px; font:700 16px/1.4 var(--font-body)}
+.key-grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr)); gap:12px}
+.card.key-card {margin:0; padding:14px 16px; min-width:0; overflow-wrap:anywhere}
+.key-card p {margin:8px 0; font-size:14px; line-height:1.5; color:#34372f}
+.key-card>small {display:block; font-size:13px; color:#595f4c}
+.key-name button {padding:0; border:0; background:none; cursor:pointer; text-align:left; font:700 17px/1.3 var(--font-body); color:var(--black); text-decoration:underline; text-decoration-color:#c5d59a; text-decoration-thickness:2px; text-underline-offset:4px; overflow-wrap:anywhere}
+.key-name b {font-size:17px}
+.key-name small {display:block; font-size:13px; color:var(--gray)}
+.key-actions {display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.key-actions .btn {flex:1 1 130px; justify-content:center}
+.key-actions .key-more {flex:0 1 auto}
+.key-note-form {margin:10px 0}
+.key-note-form input {width:100%; min-width:0; font-size:16px; padding:8px 12px; border:1.5px solid #cfd4c6; border-radius:10px; background:#fff}
+.key-history {margin-top:12px; padding-top:10px; border-top:1px solid #e1e6d8; font-size:13px}
+.key-history p {margin:4px 0; font-size:13px}
+.key-empty {text-align:center; color:#595f4c}
+.key-all {margin-bottom:14px}
+.own-form fieldset {min-width:0; margin:0; padding:0; border:0}
+.own-form {margin-bottom:14px; scroll-margin-top:14px}
+.own-form h2,.own-pet-card h2,.own-donations h2 {margin-bottom:10px; font:700 19px/1.3 var(--font-display); overflow-wrap:anywhere}
+.own-form .fg small {display:block; margin-top:6px; font-size:13px; line-height:1.45; color:#595f4c}
+.fg .own-upload {display:flex; justify-content:center; width:100%; margin:0; font-size:13px; letter-spacing:0; text-transform:none; color:var(--black)}
+.own-actions {display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.own-actions .btn {flex:1 1 110px; justify-content:center}
+.own-badges {display:flex; flex-wrap:wrap; gap:6px}
+.own-badges span {padding:5px 10px; border-radius:10px; font-size:13px; font-weight:700; overflow-wrap:anywhere}
+.own-pet-card p,.own-donations p {margin:8px 0 0; font-size:14px; line-height:1.5; color:#34372f; overflow-wrap:anywhere}
+.own-pet-more {margin-top:12px; padding-top:4px; border-top:1px solid #e4e6dc}
+.own-donations>p {margin-bottom:12px}
+.own-donation {border-top:1px solid #e4e6dc}
+.own-donation[open] {padding-bottom:14px}
+.own-donation summary {display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:center; gap:2px 10px; min-height:60px; padding:10px 0; cursor:pointer; list-style:none; overflow-wrap:anywhere}
+.own-donation summary::-webkit-details-marker {display:none}
+.own-donation summary strong {display:flex; align-items:center; gap:4px}
+.own-donation[open] summary svg {transform:rotate(180deg)}
+.own-donation summary small {grid-column:1/-1; font-size:13px; color:#595f4c}
+.client-page .calm-more>.btn {margin:4px 0 10px}
+.client-page .pet-summary {gap:4px}
+.client-page .pet-summary p {margin:3px 0}
+.client-page .pet-summary .btn {justify-self:start; margin-top:4px}
+.pet-editor .inline-draft {margin:8px 20px 0}
+.calm-sheet .inline-draft {margin:-8px 0 10px}
+.calm-sheet .fg label>input {margin-top:5px}
+
+/* Two taps instead of a pop-up. Both labels share one cell, so the button keeps its size. */
+.tap-again.tap-again {display:inline-grid; align-items:center; justify-content:center; text-align:center}
+.tap-again>span {grid-area:1/1; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:0; white-space:normal; line-height:1.2}
+.tap-again>.tap-off {visibility:hidden}
+.tap-again.tap-armed {background:#b83226!important; color:#fff!important; border-color:#b83226!important}
+.tap-note {display:block; flex:1 0 100%; grid-column:1/-1; order:9; font:600 13px/1.45 var(--font-body); color:#7a2e12; white-space:normal; overflow-wrap:anywhere}
+:is(.record-actions,.draft-entry,.pet-med .review-row,.tentative-row):has(.tap-note) {flex-wrap:wrap}
+[data-reveal]:has(.tap-again) {scroll-margin-bottom:calc(150px + env(safe-area-inset-bottom))}
+.save-warning {flex-shrink:0; margin:10px 0; padding:9px 12px; font-size:13px; line-height:1.4; font-weight:600; border-radius:12px; color:#794014; background:#fff0d6; overflow-wrap:anywhere}
+.save-warning+.modal-action-footer {padding-top:10px}
+.restore-plan {margin-top:14px; padding:14px; border-radius:12px; background:#f5f6ef}
+.restore-plan p {margin:4px 0 0; font-size:13px; line-height:1.5; color:#34372f}
