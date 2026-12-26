@@ -47,3 +47,7 @@ The deployed demo can differ from a review branch. Project workflow design, AI-a
 The demo uses invented records and holds no private configuration. Cloud settings for a separate, private setup belong in local environment variables and must never be committed.
 
 Never enter personal/client information into the public sandbox or import private backups. The included Firestore rules deny all reads and writes for an isolated demo project; they are not private production rules.
+
+## License
+
+The code is public for portfolio review only. It is not open source, and no license to copy, reuse or host it is granted. See the [release notes](RELEASE_NOTES.md) for what changed and when.

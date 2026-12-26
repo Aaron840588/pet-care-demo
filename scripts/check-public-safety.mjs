@@ -6,7 +6,7 @@ const violations = [];
 // Every picture in this repository was drawn for the sample.
 const PICTURES = new Set([
   'public/invoice-bg.png', 'public/invoice-bg.webp', 'public/logo-small.png', 'public/logo.png',
-  'public/maskable-icon-512.png', 'public/pwa-icon-192.png', 'public/pwa-icon-512.png', 'src/assets/hero.png',
+  'public/maskable-icon-512.png', 'public/pwa-icon-192.png', 'public/pwa-icon-512.png',
 ]);
 // Sample numbers start with 0917-000 (or 0917 1234567 as a format example).
 const REAL_PHONE = /(?<!\d)(?:\+?63|0)9\d{2}[ -]?\d{3}[ -]?\d{4}(?!\d)/g;
